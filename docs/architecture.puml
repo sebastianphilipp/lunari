@@ -1,11 +1,18 @@
 @startuml
-top to bottom direction
+left to right direction
 
 namespace common {
   enum Difficulty {
     Easy
     Medium
     Hard
+  }
+
+  enum Action {
+    MoveLeft,
+    MoveRight,
+    MoveUp,
+    MoveDown
   }
 
   struct Player {
@@ -100,6 +107,10 @@ namespace texture {
 namespace controller {
     class GameController
 
+    interface KeybindingHandler {
+        + action(common::eSection, SDL_Keycode) : common::eAction
+    }
+
     interface MovementLogic {
         + move(key)
     }
@@ -120,12 +131,36 @@ namespace controller {
         + players() : array<Player>[]
     }
 
+    interface Overlay {
+        + processKey(SDL_Keycode)
+        + render()
+    }
+
     GameController ..|> gui.GameController
     GameController ..> MovementLogic
     GameController ..> CombatLogic
     GameController ..> InteractionLogic
     GameController ..> WorldState
     GameController ..> PlayerState
+    GameController ..> KeybindingHandler
+    GameController ..> "*" Overlay
+}
+
+namespace overlay {
+    class Chest
+
+    Chest ..|> controller.Overlay
+}
+
+namespace keybinding {
+    class KeybindingHandler
+
+    interface KeybindingsFile {
+        + action(std::string section, SDL_Keycode) : std::string
+    }
+
+    KeybindingHandler ..> KeybindingsFile
+    KeybindingHandler ..|> controller.KeybindingHandler
 }
 
 namespace logic {
@@ -174,12 +209,14 @@ namespace settings {
     GeneralSettings ..> SettingsFile
 }
 
-namespace ini {
-    class SettingsFile
-    class TextureFile
+namespace file {
+    class Keybindings
+    class Texture
+    class Settings
 
-    SettingsFile ..|> settings.SettingsFile
-    TextureFile ..|> texture.TextureFile
+    Settings ..|> settings.SettingsFile
+    Texture ..|> texture.TextureFile
+    Keybindings ..|> keybinding.KeybindingsFile
 }
 
 namespace event {
@@ -187,5 +224,11 @@ namespace event {
 
     KeyEvent ..|> gui.KeyEvent
 }
+
+' Layout only: arrange selected GUI interfaces across columns.
+gui.GameSettings -[hidden]-> gui.GeneralSettings
+gui.GeneralSettings -[hidden]-> gui.KeyEvent
+gui.PlayerState -[hidden]-> gui.MapState
+gui.MapState -[hidden]-> gui.TextureHandler
 
 @enduml

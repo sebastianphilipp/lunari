@@ -52,4 +52,5 @@ target_link_libraries(lunari PRIVATE
         SDL3::SDL3
         SDL3_ttf::SDL3_ttf
         Boost::signals2
+        Boost::property_tree
 )

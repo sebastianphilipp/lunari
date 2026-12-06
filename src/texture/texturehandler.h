@@ -19,7 +19,7 @@ public:
 	const std::vector<std::vector<common::sRgb>> block(const common::eBlock) const override;
 
 private:
-	const std::unordered_map<common::eBlock, std::string> blockTextures{
+	const std::unordered_map<common::eBlock, std::string> m_blockTextures{
 			{common::eBlock::Wall,  "assets/stone_80x80_rgb.txt"},
 			{common::eBlock::Chest, "assets/chest_80x80_rgb.txt"}
 	};

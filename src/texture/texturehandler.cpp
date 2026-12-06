@@ -12,6 +12,6 @@ TextureHandler::TextureHandler(texture::TextureFile& textureFile)
 
 const std::vector<std::vector<common::sRgb>> TextureHandler::block(const common::eBlock block) const
 {
-	return m_textureFile.read(blockTextures.at(block));
+	return m_textureFile.read(m_blockTextures.at(block));
 }
 }
